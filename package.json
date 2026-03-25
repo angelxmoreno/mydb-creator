@@ -1,0 +1,27 @@
+{
+    "name": "mysql-dev-creator",
+    "module": "src/index.ts",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "prepare": "bun lefthook install",
+        "lint": "biome check .",
+        "lint:fix": "biome check --write .",
+        "check-types": "tsc --noEmit",
+        "check-dups": "bun run check-jsinspect && bun run check-jscpd",
+        "check-jsinspect": "jsinspect -t 50 --ignore \"node_modules|dist|supabase|docs|tests\" ./src",
+        "check-jscpd": "jscpd --config=./jscpd.json ./src",
+        "check": "bun run check-types && bun run lint && bun run check-dups"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@biomejs/biome": "^2.4.9",
+        "@commitlint/cli": "^20.5.0",
+        "@commitlint/config-conventional": "^20.5.0",
+        "@types/bun": "^1.3.11",
+        "jscpd": "^4.0.8",
+        "jsinspect-plus": "^3.1.3",
+        "lefthook": "^2.1.4",
+        "typescript": "5"
+    }
+}
