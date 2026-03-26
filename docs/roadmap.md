@@ -65,31 +65,23 @@ If you decide you do not want Bun's built-in SQL API, the fallback choice is:
 
 But I would start with `Bun.SQL` first.
 
-### Optional Validation
+### Validation
 
 - `zod`
 
-This is optional, but useful if you want strong validation for:
+Use it from the start for:
 
 - database names
 - usernames
 - host values
 - password length rules
 
-If you want to keep v1 extremely small, skip it initially.
-
 ## Recommended Install
 
 Install the core CLI packages:
 
 ```bash
-bun add commander @clack/prompts
-```
-
-Optional:
-
-```bash
-bun add zod
+bun add commander @clack/prompts zod
 ```
 
 You do not need `dotenv` because Bun already loads `.env` files automatically.
@@ -194,28 +186,24 @@ Also add:
 
 ```text
 src/
-  cli.ts
+  index.ts
   commands/
     create.ts
   lib/
     mysql.ts
-    prompts.ts
     passwords.ts
-    identifiers.ts
-    grants.ts
+    validation.ts
   types/
     env.d.ts
 ```
 
 What each file should do:
 
-- `src/cli.ts`: wire up `commander`, global description, version, and command registration
-- `src/commands/create.ts`: orchestrate the interactive flow
-- `src/lib/mysql.ts`: create the Bun SQL client and run SQL helpers
-- `src/lib/prompts.ts`: wrapper helpers around `@clack/prompts`
+- `src/index.ts`: wire up `commander`, global description, version, and command registration
+- `src/commands/create.ts`: orchestrate the interactive flow and call `@clack/prompts` directly
+- `src/lib/mysql.ts`: create the Bun SQL client and keep the MySQL-specific helpers in one place, including create DB, create user, alter user, and grant logic
 - `src/lib/passwords.ts`: generate secure passwords
-- `src/lib/identifiers.ts`: validate database and user identifiers
-- `src/lib/grants.ts`: SQL helpers for `CREATE DATABASE`, `CREATE USER`, and `GRANT`
+- `src/lib/validation.ts`: keep your Zod schemas and validation helpers for identifiers, options, and env values
 - `src/types/env.d.ts`: type your Bun env vars
 
 ## Command Design
@@ -313,7 +301,7 @@ I recommend updating `package.json` scripts to look roughly like this:
 ```json
 {
   "scripts": {
-    "dev": "bun run src/cli.ts",
+    "dev": "bun run src/index.ts",
     "check-types": "tsc --noEmit",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
@@ -325,7 +313,7 @@ I recommend updating `package.json` scripts to look roughly like this:
 For local execution during development:
 
 ```bash
-bun run src/cli.ts create
+bun run src/index.ts create
 ```
 
 ## Optional Local Binary
@@ -333,7 +321,7 @@ bun run src/cli.ts create
 If you want fast local use, compile a standalone executable after the CLI works:
 
 ```bash
-bun build ./src/cli.ts --compile --outfile mydb
+bun build ./src/index.ts --compile --outfile mydb
 ```
 
 Then move or symlink it somewhere on your shell path, for example:
@@ -349,7 +337,7 @@ That is optional. Running it directly with Bun is fine for a personal tool.
 Get the core flow working:
 
 1. Install `commander` and `@clack/prompts`
-2. Replace `src/index.ts` with `src/cli.ts`
+2. Use `src/index.ts` as the CLI entrypoint
 3. Add a single `create` command
 4. Prompt for missing values
 5. Connect to MySQL with `Bun.SQL`
@@ -395,8 +383,8 @@ For your use case, this is the stack I would actually build:
 - `typescript`
 - `commander`
 - `@clack/prompts`
+- `zod`
 - built-in `Bun.SQL`
-- optional `zod`
 
 ## References
 

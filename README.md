@@ -1,15 +1,86 @@
 # mysql-dev-creator
 
-To install dependencies:
+Local Bun CLI for quickly creating MySQL databases, users, and passwords on your own machine.
+
+## Install
 
 ```bash
 bun install
 ```
 
-To run:
+## Commands
+
+### Initialize Admin Credentials
+
+Create `~/.mydb/.env` with the MySQL admin credentials the CLI will use when creating databases and users:
 
 ```bash
-bun run index.ts
+bun run src/index.ts init
 ```
 
-This project was created using `bun init` in bun v1.3.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+The command writes:
+
+```env
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=your_password
+```
+
+The config directory is created with `0700` permissions and the file with `0600` permissions.
+
+### Create A Project Database And User
+
+Use a project name to derive default values:
+
+```bash
+bun run src/index.ts project "My App"
+```
+
+That will derive a safe underscored name from the project name and use it as the default database and MySQL username. A password is generated automatically unless you override it.
+
+You can override any generated value:
+
+```bash
+bun run src/index.ts project "My App" \
+  --database my_app_db \
+  --name my_app_user \
+  --password supersecret
+```
+
+If you do not pass a project name, the CLI prompts for the values one at a time:
+
+```bash
+bun run src/index.ts project
+```
+
+In all cases, the CLI shows a final summary and asks for confirmation before it makes changes.
+
+## Help
+
+```bash
+bun run src/index.ts --help
+bun run src/index.ts init --help
+bun run src/index.ts project --help
+```
+
+## Development
+
+Run the CLI directly:
+
+```bash
+bun run src/index.ts
+```
+
+Run checks:
+
+```bash
+bun run check-types
+bun run lint
+```
+
+## Notes
+
+- This tool is intended for local use.
+- The admin credentials in `~/.mydb/.env` are used only so the CLI can connect and run privileged MySQL statements like `CREATE DATABASE`, `CREATE USER`, `ALTER USER`, and `GRANT`.
+- The CLI expects your admin account to be able to create databases and users.
