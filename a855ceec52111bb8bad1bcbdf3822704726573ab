@@ -1,0 +1,43 @@
+src/lib/config.ts
+  fbea40ab6ba2de08 1-101
+package.json
+  fbea40ab6ba2de08 7,17-25
+src/commands/init.ts
+  fbea40ab6ba2de08 1-73
+src/commands/project.ts
+  fbea40ab6ba2de08 1-163
+README.md
+  fbea40ab6ba2de08 3,5,11-69,72,75,78-79,81-82,84-86
+src/lib/passwords.ts
+  fbea40ab6ba2de08 1-28
+src/index.ts
+  fbea40ab6ba2de08 1-33
+docs/notes.md
+  fbea40ab6ba2de08 1-8
+src/lib/mysql.ts
+  fbea40ab6ba2de08 1-103
+src/lib/validation.ts
+  fbea40ab6ba2de08 1-179
+docs/roadmap.md
+  fbea40ab6ba2de08 68,72,84,189,195,202-204,206,304,316,324,340,386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.17",
+  "base_commit_sha": "a855ceec52111bb8bad1bcbdf3822704726573ab",
+  "prompts": {
+    "fbea40ab6ba2de08": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019d272d-554b-7d82-b8ba-bb645495d719",
+        "model": "gpt-5.4"
+      },
+      "human_author": "Angel S. Moreno <angelxmoreno@gmail.com>",
+      "messages": [],
+      "total_additions": 1162,
+      "total_deletions": 329,
+      "accepted_lines": 865,
+      "overriden_lines": 0
+    }
+  }
+}
