@@ -2,47 +2,11 @@ import { access, chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
+import { parseEnvFile } from './env-file';
 import { type MySqlAdminConnectionConfig, parseMySqlAdminConnectionConfig } from './validation';
 
 const MYDB_CONFIG_DIRECTORY_MODE = 0o700;
 const MYDB_CONFIG_FILE_MODE = 0o600;
-
-const parseEnvValue = (rawValue: string): string => {
-    const value = rawValue.trim();
-
-    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-        return value.slice(1, -1);
-    }
-
-    return value;
-};
-
-const parseEnvFile = (contents: string): Partial<Record<string, string>> => {
-    const parsed: Partial<Record<string, string>> = {};
-
-    for (const rawLine of contents.split(/\r?\n/u)) {
-        const line = rawLine.trim();
-
-        if (!line || line.startsWith('#')) {
-            continue;
-        }
-
-        const separatorIndex = line.indexOf('=');
-
-        if (separatorIndex === -1) {
-            continue;
-        }
-
-        const key = line.slice(0, separatorIndex).trim();
-        const value = parseEnvValue(line.slice(separatorIndex + 1));
-
-        if (key) {
-            parsed[key] = value;
-        }
-    }
-
-    return parsed;
-};
 
 export const getMyDbConfigDirectoryPath = (): string => join(homedir(), '.mydb');
 

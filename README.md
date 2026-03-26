@@ -48,6 +48,23 @@ bun run src/index.ts project "My App" \
   --password supersecret
 ```
 
+If you want the command to create or update a local `.env` file with the generated credentials, pass `--env`:
+
+```bash
+bun run src/index.ts project "My App" --env
+```
+
+That updates or adds:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=my_apps
+DB_USERNAME=my_apps
+DB_PASSWORD=generated_password
+DATABASE_URL=mysql://...
+```
+
 If you do not pass a project name, the CLI prompts for the values one at a time:
 
 ```bash
@@ -84,13 +101,19 @@ That produces:
 dist/mydb
 ```
 
-To install it for your user account, create a personal `~/bin` directory and symlink the compiled binary:
+To compile, chmod, and move the executable into `~/bin`, run:
 
 ```bash
-mkdir -p ~/bin
-ln -sf /Users/amoreno/Projects/mysql-dev-creator/dist/mydb ~/bin/mydb
-chmod +x ~/bin/mydb
+bun run install:local
 ```
+
+That script does:
+
+- `bun run compile:strict`
+- `chmod +x ./dist/mydb`
+- `mv ./dist/mydb ~/bin`
+
+It also creates `~/bin` first if it does not exist.
 
 If `~/bin` is not already on your `PATH`, add this to `~/.zshrc`:
 

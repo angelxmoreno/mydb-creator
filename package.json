@@ -4,8 +4,8 @@
     "type": "module",
     "private": true,
     "scripts": {
+        "install:local": "./scripts/install.sh",
         "dev": "bun run src/index.ts",
-        "run": "bun run src/index.ts",
         "build": "bun build ./src/index.ts --target bun --outfile dist/index.js",
         "compile": "bun build ./src/index.ts --compile --outfile dist/mydb",
         "build:strict": "bun run check && bun run build",
