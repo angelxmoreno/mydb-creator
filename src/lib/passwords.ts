@@ -1,13 +1,11 @@
 import passwordGenerator from 'generate-password';
 import { z } from 'zod';
 
-const SYMBOL_CHARS = '!@#$%^&*()-_=+[]{}';
-
 export const passwordOptionsSchema = z
     .object({
-        length: z.number().int().min(12).max(128).default(24),
+        length: z.number().int().min(12).max(128).default(16),
         numbers: z.boolean().default(true),
-        symbols: z.union([z.boolean(), z.string().min(1)]).default(SYMBOL_CHARS),
+        symbols: z.union([z.boolean(), z.string().min(1)]).default(false),
         lowercase: z.boolean().default(true),
         uppercase: z.boolean().default(true),
         excludeSimilarCharacters: z.boolean().default(true),
