@@ -72,6 +72,46 @@ Run the CLI directly:
 bun run src/index.ts
 ```
 
+Build a standalone executable:
+
+```bash
+bun run compile
+```
+
+That produces:
+
+```bash
+dist/mydb
+```
+
+To install it for your user account, create a personal `~/bin` directory and symlink the compiled binary:
+
+```bash
+mkdir -p ~/bin
+ln -sf /Users/amoreno/Projects/mysql-dev-creator/dist/mydb ~/bin/mydb
+chmod +x ~/bin/mydb
+```
+
+If `~/bin` is not already on your `PATH`, add this to `~/.zshrc`:
+
+```bash
+export PATH="$HOME/bin:$PATH"
+```
+
+Then reload your shell:
+
+```bash
+source ~/.zshrc
+```
+
+After that you can run:
+
+```bash
+mydb --help
+mydb init
+mydb project "My App"
+```
+
 Run checks:
 
 ```bash
